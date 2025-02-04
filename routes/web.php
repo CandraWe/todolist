@@ -1,5 +1,8 @@
 <?php
 
+// harus diimpor dulu
+// use App
+use App\Http\Controllers\listController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -13,6 +16,15 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::get('/', function () {
-    return view('welcome');
-});
+
+
+// dari router ke controller baru ke view
+// index ini nama funcion di controller
+// Route::get('/layout', [listController::class, "index"]);
+Route::get('/', [listController::class, "index"]);
+
+Route::get('/tambahlist', [listController::class, "tambah"]);
+// cara manggil perintah hapus part 1 ditambahkan kurung kurawal yang berisi{$id} 
+Route::get('/hapus/{id}', [listController::class, "hapus"]);
+// cara manggil perintah hapus part 2
+// Route::get('/hapus', [listController::class, "hapus"]);
