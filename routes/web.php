@@ -23,7 +23,7 @@ use Illuminate\Support\Facades\Route;
 // Route::get('/layout', [listController::class, "index"]);
 Route::get('/', [listController::class, "index"]);
 
-Route::get('/tambahlist', [listController::class, "tambah"]);
+Route::post('/tambahlist', [listController::class, "tambah"]);
 // cara manggil perintah hapus part 1 ditambahkan kurung kurawal yang berisi{$id} 
 Route::get('/hapus/{id}', [listController::class, "hapus"]);
 // cara manggil perintah hapus part 2

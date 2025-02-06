@@ -40,25 +40,25 @@ class listController extends Controller
 
     // tambah list
     // ditampilkan di layout
-    public function tambah(){
+    public function tambah(Request $request){
         // echo "hallo tambah";
         
         // cara tambah list baru part1
         $tambah = new lists;
         // -> (isinya sesuai dengan nama kolom di database) => "isi nya apa"
-            $tambah-> nama = "Tugas PKK"; 
+            $tambah->nama = $request->nama_list;
         $tambah-> save();
 
         // cara tambah list baru part2
-        lists::create([
-            // " (isinya sesuai dengan nama kolom di database)" => "isi nya apa"
-            "nama" => "Tugas MP"
-        ]);
+        // lists::create([
+        //     // " (isinya sesuai dengan nama kolom di database)" => "isi nya apa"
+        //     "nama" => "Tugas MP"
+        // ]);
     }
 
     // proses masukkan ke database
     public function store(){
-
+        
         
     }
 
