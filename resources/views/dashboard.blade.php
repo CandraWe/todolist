@@ -1,41 +1,45 @@
 <head>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="{{ asset('css/style.css') }}?v={{ time() }}">
 </head>
 
-    @extends('layout.index')
+@extends('layout.index')
 
-    @section('template')
-        @php
-            use App\Models\User;
+@section('template')
+    @php
+        use App\Models\User;
 
-            $nama = User::all();
-        @endphp
+        $nama = User::all();
+    @endphp
 
-        @if ($errors->any())
-            <div class="alert alert-danger">
-                <ul>
-                    @foreach ($errors->all() as $error)
-                        <li>{{ $error }}</li>
-                    @endforeach
-                </ul>
-            </div>
-        @endif
-
-        <div class="container text-center mt-5 mb-5"
-            style="background: linear-gradient(135deg, #667eea, #764ba2); color: white; padding: 40px; border-radius: 20px; box-shadow: 0 8px 16px rgba(0,0,0,0.5);">
-            @foreach ($nama as $username)
-                <h1 class="mb-4" style="font-size: 36px; font-weight: bold; text-shadow: 2px 2px 4px rgba(0,0,0,0.7);">
-                    Selamat
-                    Datang,
-                    {{ $username->name }}!</h1>
-            @endforeach
-            <p class="mt-3" style="font-size: 18px;">Ini adalah halaman utama setelah Anda berhasil login. </p>
-            <p class="mt-3" style="font-size: 18px;"> Nikmati fitur-fitur yang menarik dan mulailah memanajemen To-Do List
-                dengan mudah.</p>
+    @if ($errors->any())
+        <div class="alert alert-danger">
+            <ul>
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
+    <div class="dashboard">
+        <div class="container dash-cont">
+            <h1> Selamat Datang, {{ Auth::user()->name }}!</h1>
+            <p>Anda berhasil login</p>
+            <p>Terima kasih karena sudah menggunakan platform CanDream</p>
+            <p> Nikmati fitur-fitur yang menarik dan mulailah memanajemen pekerjaan Anda
+                dengan mudah menggunakan fitur-fitur yang tersedia di CanDream.</p>
 
             <div class="modal-footer">
-                <button type="submit" class="btn btn-primary" onclick="window.location.href='/list' ">Lanjut</button>
+                <button type="submit" class="btn btn-next" onclick="window.location.href='/list' ">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                        class="bi bi-arrow-right-square" viewBox="0 0 16 16">
+                        <path fill-rule="evenodd"
+                            d="M15 2a1 1 0 0 0-1-1H2a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1zM0 2a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2zm4.5 5.5a.5.5 0 0 0 0 1h5.793l-2.147 2.146a.5.5 0 0 0 .708.708l3-3a.5.5 0 0 0 0-.708l-3-3a.5.5 0 1 0-.708.708L10.293 7.5z" />
+                    </svg>
+                    Lanjut
+                </button>
             </div>
         </div>
-            @include('footer')
+        @include('footer')
+    </div>
 @endsection
