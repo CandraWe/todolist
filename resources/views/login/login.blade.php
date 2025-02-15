@@ -13,40 +13,44 @@
 
 <body class="body-login">
 
-    <div class="login-container text-center">
+    {{-- <div class="login-container text-center"> --}}
+    <div class="logcont">
         <h1 class="judul-login">Log In</h1>
-        <div class="row justify-content-center">
-            <div class="col-md-8 col-sm-12">
-                <div class="card border-0 shadow-lg">
-                    <div class="card-body text-start">
-                        @if ($errors->any())
-                            <div class="alert alert-danger">
-                                <ul>
-                                    @foreach ($errors->all() as $eror)
-                                        <li>{{ $eror }}</li>
-                                    @endforeach
-                                </ul>
-                            </div>
-                        @endif
+        {{-- <div class="row justify-content-center"> --}}
+        <div class="row">
+            {{-- <div class="col-md-8 col-sm-12"> --}}
+            <div class="col">
+                {{-- <div class="card border-0 shadow-lg"> --}}
+                <div class="card-body">
+                    @if ($errors->any())
+                        <div class="alert alert-danger">
+                            <ul>
+                                @foreach ($errors->all() as $eror)
+                                    <li>{{ $eror }}</li>
+                                @endforeach
+                            </ul>
+                        </div>
+                    @endif
 
-                        <form action="{{ url('/login/submit') }}" method="post">
-                            @csrf
-                            <div class="mb-3">
-                                <label for="email" class="form-label">Email</label>
-                                <input type="email" class="form-control" id="email" name="email"
-                                    placeholder="example@gmail.com" required>
-                            </div>
-                            <div class="mb-3">
-                                <label for="password" class="form-label">Password</label>
-                                <input type="password" class="form-control" id="password" name="password"
-                                    placeholder="Masukkan Password" minlength="8" maxlength="20" required>
-                            </div>
-                            <button type="submit" class="btn btn-primary w-100">Login</button>
-                        </form>
-                    </div>
+                    <form action="{{ url('/login/submit') }}" method="post">
+                        @csrf
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email</label>
+                            <input type="email" class="form-control form-login" id="email" name="email"
+                                placeholder="example@gmail.com" autocomplete="off" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="password" class="form-label">Password</label>
+                            <input type="password" class="form-control form-login" id="password" name="password"
+                                placeholder="Masukkan password" minlength="8" maxlength="20" autocomplete="off"
+                                required>
+                        </div>
+                        <button type="submit" class="btn btn-login w-100">Login</button>
+                    </form>
                 </div>
-                <div class="logindaftar text-center">
-                    Belum punya akun? <a href="{{ url('/daftar') }}">Daftar</a>
+                <div class="logindaftar">
+                    Belum punya akun?
+                    <a href="{{ url('/daftar') }}">Daftar</a>
                 </div>
             </div>
         </div>
