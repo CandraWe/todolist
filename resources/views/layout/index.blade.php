@@ -10,19 +10,34 @@
     <link rel="stylesheet" href="{{ asset('css/style.css') }}?v={{ time() }}">
 </head>
 
-<body>
-    <?php use App\Models\Lists;
-    $daftar = Lists::all(); ?>
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+<body class="body-nav">
+
+    <?php
+    use App\Models\Lists;
+    $daftar = Lists::all();
+    ?>
+
+    {{-- <nav class="navbar navbar-expand-lg"> --}}
+    <nav class="navbar">
         <div class="container-fluid">
-            <a class="navbar-brand" href="/dashboard">CanDream</a>
+            <h1>
+                <a class="navbar-brand" href="/dashboard">CanDream</a>
+            </h1>
+
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
                 <span class="navbar-toggler-icon"></span>
             </button>
+
             <div class="collapse navbar-collapse" id="navbarContent">
-                <ul class="navbar-nav ms-auto" style="color: white">
+                <ul class="navbar-nav ms-auto">
                     @if (Auth::check())
-                        <h5 class="mb-2">{{ Auth::user()->name }}</h5>
+                        <h4 class="mb-2 nav-profile">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                                class="bi bi-person-fill" viewBox="0 0 16 16">
+                                <path d="M3 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6" />
+                            </svg>
+                            {{ Auth::user()->name }}
+                        </h4>
                     @endif
                     <li class="nav-item">
                         <form action={{ url('/logout') }} method="POST">
