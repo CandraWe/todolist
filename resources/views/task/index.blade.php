@@ -4,8 +4,8 @@
 @extends('layout.index')
 
 @section('template')
-    <div class="task-container">
-        <h1 class="task-title">
+    <div class="taskcont">
+        <h1 class="tasktitle">
             {{-- sesudah di parsing di tampilkan di sini
         $ambilid itu nama variabel di listcontroller yang sudah mengambil $idlist yang berisi id nya
         nama itu nama kolom di database yang ingin di tampilkan
@@ -15,10 +15,9 @@
         {{-- Form Tambah Tugas --}}
         <form action="{{ route('tambahtask') }}" method="POST">
             @csrf
-            <div class="task-form">
-
+            <div class="taskform">
                 {{-- Input Nama Tugas --}}
-                <input type="text" name="nama_task" placeholder="Nama Tugas" class="task-input" required>
+                <input type="text" name="nama_task" placeholder="Nama Tugas" class="task-input" autocomplete="off" required>
 
                 {{-- Dropdown Prioritas --}}
                 <select name="prioritas_task" class="task-input" id="prioritas" required>
@@ -29,19 +28,26 @@
                 </select>
 
                 {{-- Input Deadline --}}
-                <input type="date" name="deadline" class="task-input" required>
+                <input type="date" name="deadline" class="task-input" autocomplete="off" required>
 
                 {{-- Hidden ID List --}}
                 <input type="hidden" name="id_list" value="{{ $ambilid->id }}">
 
             </div>
-
             <div class="deskripsi">
                 {{-- Input Deskripsi --}}
-                <textarea name="description" class="task-input" maxlength="255" required placeholder="Deskripsi"></textarea>
+                <textarea name="description" class="task-input w-100" maxlength="255" style="resize: none;" placeholder="Deskripsi"
+                    required></textarea>
 
-                <div class="modal-footer">
-                    <button type="submit" class="task-btn task-btn-add">Tambah</button>
+                <div class="pt-3 modal-footer">
+                    <button type="submit " class="btn btn-success btn-tambah-task">
+                        Tambah
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                            class="bi bi-plus-square-fill" viewBox="0 0 16 16">
+                            <path
+                                d="M2 0a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2zm6.5 4.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3a.5.5 0 0 1 1 0" />
+                        </svg>
+                    </button>
                 </div>
 
             </div>
@@ -49,7 +55,7 @@
 
         <hr>
         {{-- Menampilkan tugas --}}
-        <h1>Daftar Tugas Anda</h1>
+        <h1 class="tasktitle">Daftar Tugas Anda</h1>
 
         <div class="tampiltugas">
 
@@ -89,15 +95,6 @@
                         <p class="card-text">{{ $task->deskripsi }}</p>
                         <hr>
                         <div class="deadline">
-                            @php
-                                $deadline = \Carbon\Carbon::parse($task->tanggal);
-                            @endphp
-                            @if ($deadline->isPast())
-                                <span class="deadline-past">{{ $deadline->format('d F Y') }} (Waktu Habis)</span>
-                            @else
-                                <span class="deadline-upcoming">{{ $deadline->format('d F Y') }}</span>
-                            @endif
-
                             <div class="modal-footer">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
                                     class="bi bi-calendar-check" viewBox="0 0 16 16">
@@ -107,6 +104,16 @@
                                         d="M3.5 0a.5.5 0 0 1 .5.5V1h8V.5a.5.5 0 0 1 1 0V1h1a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h1V.5a.5.5 0 0 1 .5-.5M1 4v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V4z" />
                                 </svg>
                             </div>
+                            @php
+                                $deadline = \Carbon\Carbon::parse($task->tanggal);
+                            @endphp
+                            @if ($deadline->isPast())
+                                <span class="deadline-past">{{ $deadline->format('d F Y') }} (Waktu Habis)</span>
+                            @else
+                                <span class="deadline-upcoming">{{ $deadline->format('d F Y') }}</span>
+                            @endif
+
+
                         </div>
                     </div>
                 </div>

@@ -30,6 +30,7 @@ Route::post('/daftar/submit', [AuthController::class, 'tambah'])->name('prosesda
 // Login
 Route::get('/login', [LoginController::class, 'index'])->name('login');
 Route::post('/login/submit', [LoginController::class, 'login'])->name('proseslogin');
+
 // Logout
 Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
 

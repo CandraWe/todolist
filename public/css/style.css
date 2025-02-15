@@ -1,13 +1,90 @@
 * {
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
+    font-family: arial;
 }
 
-/* Body */
-/* LOGIN dan Daftar*/
-.body-login, .body-daftar {
+body {
+    background: linear-gradient(135deg, #052659, #C1E8FF);
+}
+
+::-webkit-scrollbar {
+    width: 10px;
+    /* Lebar scrollbar */
+}
+
+::-webkit-scrollbar-track {
+    background: #f0f0f0;
+    /* Warna background track */
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
     background: linear-gradient(135deg, #667eea, #764ba2);
+    /* Warna dan gradient thumb */
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, #5563d9, #5e3c8a);
+    /* Warna ketika hover */
+}
+
+/* Ini style css Welcome.blade.php */
+.welcome {
+    height: 100vh;
+    /* agar layar tidak terpotong tetapi full screen */
+    display: flex;
+    justify-content: center;
+    /* agar objek berada di tengah kalau ada margin, ini kiri kanan tengah */
+    align-items: center;
+    /* agar objek berada di tengah kalau ada margin, ini atas bawah tengah*/
+    text-align: center;
+    /* agar teks berada di tengah */
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+}
+
+.welcome-container {
+    padding: 40px;
+    /* untuk jarak dengan pinggir pembungkus */
+    border-radius: 25% 5%;
+    /* untuk membuat pinggir pembungkus menjadi tumpul / bulat */
+    box-shadow: 0 8px 16px #021024
+        /* 0 itu x, 8 itu y, 16 itu tingkat blur */
+}
+
+.welcome-title {
+    font-weight: bold;
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+.welcome-description {
+    font-size: 15px;
+}
+
+.btn-option {
+    margin: 10px;
+    padding: 12px 30px;
+    font-size: 15px;
+}
+
+.btn-login, .btn-register {
+    background-color: #7DA0CA;
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+}
+
+.btn-login:hover, .btn-register:hover {
+    color: white;
+    font-weight: bold;
+    background-color: #4980c3;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+}
+
+/* Ini style css Login dan daftar */
+.body-login, .body-daftar {
     height: 100vh;
     display: flex;
     justify-content: center;
@@ -15,266 +92,286 @@
     padding: 20px;
 }
 
-.body-nav {
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
-}
-
-/* Container */
-.login-container, .daftar-container, .list-container {
+.logcont, .dafcont {
     width: 600px;
     margin: auto;
-    background: rgba(17, 220, 227, 0.9);
+    background: linear-gradient(135deg, #C1E8FF, #052659);
     padding: 30px;
     border-radius: 20px;
     box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
 }
 
 .judul-login, .judul-daftar {
-    font-size: 32px;
+    text-align: center;
+    color: #ffffff;
     font-weight: bold;
-    color: #333;
     margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
 }
 
-/* Form */
-/* Ini ada di login */
-.form-control {
+.form-edit {
+    font-weight: bold;
+}
+
+-label {
+    font-weight: bold;
+}
+
+.form-login, .form-daftar {
     border-radius: 15px;
-}
-
-/* Button */
-/* ini ada di login */
-.btn-primary {
-    border-radius: 15px;
-    background-color: #667eea;
-    border: none;
-    transition: background-color 0.3s;
-}
-
-.btn-primary:hover {
-    background-color: #5563d9;
 }
 
 .logindaftar {
+    color: #ffffff;
+    text-align: center;
     margin-top: 15px;
     font-size: 14px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
 }
 
 .logindaftar a {
-    color: #012df2;
+    color: #00c8df;
     font-weight: bold;
     text-decoration: none;
 }
 
-/* Welcome tampilan utama ketika mmebuka website*/
-.welcome {
-    background: linear-gradient(135deg, #667eea, #764ba2);
-    height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    color: white;
+.logindaftar a:hover {
+    text-decoration: underline;
 }
 
-.welcome-container {
-    background: rgba(0, 0, 0, 0.6);
+.navbar {
+    background: linear-gradient(135deg, #1c60ff, #0d1eb8);
+}
+
+.navbar-brand {
+    color: #ffffff;
+    font-weight: bold;
+    text-align: center;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+}
+
+.nav-profile {
+    display: flex;
+    color: #ffffff;
+    font-size: medium;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+}
+
+/* Ini style css footer */
+.footer {
+    color: #ffffff;
+    padding: 10px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+}
+
+.container {
+    background: linear-gradient(135deg, #667eea, #764ba2);
     padding: 40px;
     border-radius: 20px;
-    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.5);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
 }
 
-.welcome-title {
-    font-size: 36px;
-    margin-bottom: 20px;
+.container h2, h4 {
+    font-weight: bold;
 }
 
-.btn-option {
-    margin: 10px;
-    padding: 12px 30px;
-    border-radius: 15px;
+.kotakkontak {
+    justify-content: center;
+}
+
+.infokontak p {
+    text-align: start;
+}
+
+.sosmed a {
     text-decoration: none;
-    font-size: 18px;
-    transition: background-color 0.3s;
+    font-size: 2rem;
+    color: #ffffff;
 }
 
-.btn-login {
-    background-color: #667eea;
-    color: white;
+.copyright {
+    margin-top: 50px;
+    text-align: center;
 }
 
-.btn-login:hover {
-    background-color: #5563d9;
-}
-
-.btn-register {
-    background-color: #764ba2;
-    color: white;
-}
-
-.btn-register:hover {
-    background-color: #5e3c8a;
-}
-
-/* Navbar */
-.dashboard {
+/* Ini style css dashboard */
+.dash-cont {
     background: linear-gradient(135deg, #667eea, #764ba2);
-    color: white;
-    width: 250px;
-    height: 100vh;
-    position: fixed;
-    /* agar diem ditempat */
-    padding-top: 20px;
-    flex-direction: column;
+    text-align: center;
+    color: #ffffff;
+    padding: 40px;
+    margin-top: 50px;
+    margin-bottom: 50px;
+    border-radius: 20px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+}
+
+.dash-cont h1 {
+    font-size: 36px;
+    font-weight: bold;
+    margin-bottom: 40px;
+}
+
+.dash-cont p {
+    font-size: 18px;
+}
+
+.btn-next {
+    color: #ffffff;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+}
+
+.btn-next:hover {
+    color: #ffffff;
+    font-weight: bold;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+}
+
+/* Ini style css List */
+.listdash {
+    /* background: linear-gradient(135deg, #667eea, #764ba2); */
+    display: flex;
+    justify-content: center;
+    color: #ffffff;
+    padding: 40px;
+    margin-top: 50px;
+    margin-bottom: 50px;
+    border-radius: 20px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+}
+
+.listcont {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    border-radius: 20px;
+    padding: 10px;
     align-items: center;
-    display: flex;
-    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
-    transition: all 0.3s ease;
 }
 
-.dashboard:hover {
-    box-shadow: 2px 0 20px rgba(0, 0, 0, 0.2);
-}
-
-.dashboard h2 {
-    font-weight: bold;
-    margin-bottom: 30px;
-}
-
-.dashboard ul {
-    padding: 0;
-    width: 100%;
-    list-style: none;
-    /* margin: 5px 0; */
-}
-
-.dashboard li {
-    width: 100%;
-    list-style: none;
-    margin: 5px 0;
-    padding: 10px 20px;
-}
-
-.dashboard a:hover {
-    border-radius: 5px;
-    transform: scale(1.05);
-}
-
-.dashboard a {
-    color: white;
-    text-decoration: none;
-}
-
-.dashboard ul li a {
-    display: block;
-}
-
-.tmbh-task {
-    display: flex;
-    justify-content: space-around;
-}
-
-.dashboard button:hover {
-    font-weight: bold;
-}
-
-button.tambah {
-    color: green;
-}
-
-.content {
-    margin-left: 260px;
+.list {
     padding: 20px;
-    flex-grow: 1;
+    text-align: center;
+    font-weight: bold;
 }
 
-.modal-content {
-    display: flex;
-    justify-content: space-evenly
+.listinput {
+    padding: 20px;
+    border-radius: 5px;
+    margin: 10px;
+    box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.listdata ul {
+    padding: 20px;
+    border-bottom: 1px solid #ccc;
+    list-style: none;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+}
+
+.list-group-item {
+    background: none;
+    border-radius: 5px;
+    margin: 5px;
+    box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
 }
 
 .list-link {
-    color: black;
     text-decoration: none;
+    color: #ffffff;
 }
 
-.list-dash {
-    background-color: aqua;
-    margin: 10px 50px;
-}
-
-.list-item-container {
-    background-color: rgb(255, 255, 255);
-}
-
-.task-container {
-    padding: 20px;
-    background-color: #06d1d1;
-}
-
-.task-title {
-    font-size: 2rem;
+.list-link:hover {
     font-weight: bold;
-    margin-bottom: 20px;
+    text-decoration: underline;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
 }
 
-.task-form {
+.btn-tambah {
+    margin-top: 20px;
     display: flex;
-    flex-direction: column;
-    gap: 15px;
+    align-items: center;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+}
+
+.btn-tambah svg {
+    margin-left: 10px;
+}
+
+.btn-hapus {
+    display: flex;
+    align-items: center;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+}
+
+.btn-hapus svg {
+    margin-left: 10px;
+}
+
+/* ini style css Tambah */
+.taskcont {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    text-align: center;
+    color: #ffffff;
+    padding: 30px;
+    margin: 50px 50px;
+    border-radius: 20px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.tasktitle {
+    font-weight: bold;
+    margin-bottom: 40px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+}
+
+.-edit {
+    display: flex;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
 }
 
 .task-input {
+    width: 100%;
     padding: 10px;
+    margin: 5px;
     border: 1px solid #ced4da;
     border-radius: 5px;
 }
 
-.task-btn {
-    padding: 10px 20px;
-    border: none;
-    border-radius: 5px;
-    color: #fff;
+.btn-tambah-task {
+    margin-top: 5px;
+    display: flex;
+    align-items: center;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
 }
 
-.task-btn-add {
-    background-color: #28a745;
+.btn-tambah-task svg {
+    margin-left: 10px;
 }
 
 .tampiltugas {
     display: flex;
     flex-wrap: wrap;
-    gap: 20px;
+    gap: 40px;
+    justify-content: center;
 }
 
 .card {
     border: 1px solid;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
 }
 
 .card-body {
     padding: 15px;
 }
 
-.card-title {
-    font-size: 1.25rem;
-    font-weight: bold;
-}
-button
-.deadline-past {
-    color: red;
+.cardtitle {
     font-weight: bold;
 }
 
-.deadline-upcoming {
-    color: green;
-    font-weight: bold;
-}
-
-.aksi a, .aksi button {
-    margin-right: 5px;
+.aksi {
+    display: flex;
+    justify-content: space-between;
 }
 
 .edit {
@@ -285,77 +382,87 @@ button
     color: #dc3545;
 }
 
-/* ini untuk responsive */
-/* Navbar */
-@media (max-width: 768px) {
-    .dashboard {
-        width: 100%;
-        height: auto;
-        position: static;
-        flex-direction: row;
-    }
-
-    .dashboard h2 {
-        margin-bottom: 0;
-    }
-
-    .dashboard ul {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        margin-top: 20px;
-    }
-
-    .dashboard ul li {
-        margin: 5px;
-    }
-
-    .content {
-        margin-left: 0;
-    }
-
-    .task-form, .tampiltugas {
-        flex-direction: column;
-    }
+.edit, .delete {
+    padding: 0;
 }
 
-.footer {
-    padding: 10px;
-    background-color: #667eea;
-    width: 100%;
-    height: auto;
+.deadline {
+    display: flex;
+    justify-content: center;
 }
 
+.deadline svg {
+    margin-right: 5px;
+}
+
+.deadline-past {
+    color: red;
+    font-weight: bold;
+}
+
+.deadline-upcoming {
+    color: green;
+    font-weight: bold;
+}
+
+.taskform-edit {
+    display: flex;
+    justify-content: space-around;
+}
+
+.form-label-edit {
+    font-weight: bold;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+}
+
+/* Responsive  */
+/* akan responsi jika layar kurang dari 576px */
 @media (max-width: 576px) {
 
-    /* Untuk layar kecil */
-    .login-container {
+    .welcome {
         padding: 20px;
-    }
-
-    .judul-login {
-        font-size: 24px;
-    }
-
-    .daftar-container {
-        padding: 20px;
-    }
-
-    .judul-daftar {
-        font-size: 24px;
     }
 
     .welcome-container {
         padding: 20px;
+        border-radius: 5% 25%;
     }
 
-    .welcome-title {
+    .welcome-title, .judul-login {
         font-size: 28px;
     }
 
+    .welcome-description {
+        font-size: 14px;
+    }
+
     .btn-option {
-        font-size: 16px;
+        font-size: 14px;
         padding: 10px 20px;
     }
 
+    .logcont, .dafcont {
+        padding: 20px;
+    }
+
+    .dashboard {
+        padding: 20px;
+    }
+
+    .taskcont {
+        margin: 10px;
+        padding: 20px;
+    }
+
+    .-edit {
+        flex-direction: column;
+    }
+
+    .tampiltugas {
+        justify-content: center;
+    }
+
+    .taskform-edit {
+        flex-direction: column;
+    }
 }

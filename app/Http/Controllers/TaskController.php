@@ -56,8 +56,8 @@ class TaskController extends Controller
             'nama' => $request->edit_nama,
             'status' => $request->edit_status,
             'prioritas' => $request->edit_prioritas,
-            'deskripsi' => $request->edit_description,
-            'tangal' => $request->deadline
+            'deskripsi' => $request->edit_deskripsi,
+            'tanggal' => $request->deadline
         ]);
         $todo->save();
 

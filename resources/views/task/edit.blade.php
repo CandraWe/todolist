@@ -16,24 +16,23 @@
                 </ul>
             </div>
         @endif
+
         <form action={{ url("/task/$task->id") }} method="post">
             @method('PUT')
             @csrf
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h1 class="modal-title fs-5" id="exampleModalLabel">Edit Tugas</h1>
-                </div>
-                <div class="modal-body">
+            <div class="taskcont">
+                <h1 class="tasktitle">Edit Tugas</h1>
+                <div class="taskform-edit">
                     {{-- Nama Tugas --}}
                     <div class="mb-3">
-                        <label for="nama" class="form-label">Nama Tugas</label>
+                        <label for="nama" class="form-label-edit">Nama Tugas</label>
                         <input type="text" class="form-control" id="nama" name="edit_nama"
-                            value="{{ $task->nama }}" required>
+                            value="{{ $task->nama }}" autocomplete="off" required>
                     </div>
 
                     {{-- Status Tugas --}}
                     <div class="mb-3">
-                        <label for="status" class="form-label">Status</label>
+                        <label for="status" class="form-label-edit">Status</label>
                         <select name="edit_status" class="form-select" id="status" required>
                             <option value="Belum dikerjakan"
                                 {{ $task->status_task == 'Belum dikerjakan' ? 'selected' : '' }}>
@@ -49,7 +48,7 @@
 
                     {{-- Prioritas Tugas --}}
                     <div class="mb-3">
-                        <label for="prioritas" class="form-label">Prioritas</label>
+                        <label for="prioritas" class="form-label-edit">Prioritas</label>
                         <select name="edit_prioritas" class="form-select" id="prioritas" required>
                             <option value="1" {{ $task->prioritas_task == 'Sangat Penting' ? 'selected' : '' }}>Sangat
                                 Penting
@@ -61,17 +60,18 @@
                             </option>
                         </select>
                     </div>
-                    <div class="mb-3">
-                        <label for="deskripsi" class="form-label">Deskripsi</label>
-                        <textarea class="form-control" id="deskripsi" name="edit_deskripsi" rows="3" maxlength="255"
-                            style="resize: none;">{{ $task->deskripsi }}</textarea>
-                    </div>
 
                     <div class="mb-3">
-                        <label for="nama" class="form-label">Tanggal</label>
+                        <label for="nama" class="form-label-edit">Tanggal</label>
                         <input type="date" class="form-control" id="tanggal" name="tanggal"
                             value={{ $task->tanggal }}>
                     </div>
+                    
+                </div>
+                <div class="mb-3">
+                    <label for="deskripsi" class="form-label-edit">Deskripsi</label>
+                    <textarea class="form-control" id="deskripsi" name="edit_deskripsi" rows="3" maxlength="255"
+                        style="resize: none;">{{ $task->deskripsi }}</textarea>
                 </div>
                 <div class="modal-footer">
                     <button type="submit" class="btn btn-primary">Update</button>
