@@ -5,171 +5,51 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TO DO LIST</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
-    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: Arial, sans-serif;
-        }
-
-        body {
-            display: flex;
-            min-height: 100vh;
-        }
-
-        .sidebar {
-            width: 250px;
-            background-color: #2c3e50;
-            color: #ecf0f1;
-            display: flex;
-            flex-direction: column;
-            padding: 20px;
-
-            .submenu-title {
-                font-weight: 600;
-                margin: 20px 0px;
-            }
-
-
-            .submenu {
-                padding: 0;
-
-                li {
-                    a {
-                        padding: 0;
-                        padding-left: 10px;
-                    }
-                }
-            }
-
-            li {
-                list-style: none;
-            }
-
-
-
-
-        }
-
-        .sidebar h2 {
-            margin-bottom: 20px;
-            text-align: center;
-        }
-
-        .sidebar a {
-            text-decoration: none;
-            color: #ecf0f1;
-            padding: 10px;
-            border-radius: 4px;
-            margin-bottom: 10px;
-            display: block;
-        }
-
-        .sidebar a:hover {
-            background-color: #34495e;
-        }
-
-        .content {
-            flex-grow: 1;
-            background-color: #ecf0f1;
-            padding: 20px;
-        }
-
-        .content h1 {
-            color: #2c3e50;
-        }
-
-        .content p {
-            margin-top: 10px;
-            line-height: 1.6;
-        }
-
-        .active {
-            background: rgba(255, 255, 255, 0.2);
-        }
-    </style>
+    <title>CanDream</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ asset('css/style.css') }}?v={{ time() }}">
 </head>
 
 <body>
-    <?php
-    // panggil si listcontroller
-    use App\Models\lists;
-    
-    // untuk menampilkan tabel database
-    $daftar = lists::all();
-    ?>
-    <div class="sidebar">
-        <h2>TO DO LIST</h2>
-        
-        <!-- Button trigger modal -->
-        <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal">
-            Launch demo modal
-        </button>
-
-        <!-- Modal -->
-        <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-            <div class="modal-dialog">
-                <div class="modal-content ">
-                    <div class="modal-header">
-                        <h1 class="modal-title fs-5 " id="exampleModalLabel">Modal title</h1>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                    </div>
-                    <form method="POST" action="tambah()" {{ url('/tambahlist') }}>
-                    <div class="modal-body">
-                      <div class="mb-3">
-                        <label for="nama-list" class="form-label text-black">Nama List</label>
-                        <input type="text" class="form-control" id="nama-list" name="nama_list">
-                      </div>
-                    </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                        <button type="submit" class="btn btn-primary">Save changes</button>
-                    </div>
-                  </form>
-                </div>
+    <?php use App\Models\Lists;
+    $daftar = Lists::all(); ?>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/dashboard">CanDream</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarContent">
+                <ul class="navbar-nav ms-auto" style="color: white">
+                    @if (Auth::check())
+                        <h5 class="mb-2">{{ Auth::user()->name }}</h5>
+                    @endif
+                    <li class="nav-item">
+                        <form action={{ url('/logout') }} method="POST">
+                            @csrf
+                            <button type="submit" class="btn text-danger">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                                    fill="currentColor" class="bi bi-escape">
+                                    <path
+                                        d="M8.538 1.02a.5.5 0 1 0-.076.998 6 6 0 1 1-6.445 6.444.5.5 0 0 0-.997.076A7 7 0 1 0 8.538 1.02z" />
+                                    <path
+                                        d="M7.096 7.828a.5.5 0 0 0 .707-.707L2.707 2.025h2.768a.5.5 0 1 0 0-1H1.5a.5.5 0 0 0-.5.5V5.5a.5.5 0 0 0 1 0V2.732z" />
+                                </svg>
+                                Logout
+                            </button>
+                        </form>
+                    </li>
+                </ul>
             </div>
         </div>
-        <ul>
-            <li>
-                <h5 class="submenu-title">MY LIST</h5>
-                <ul class="submenu">
-                    <li><a href={{ url('/user') }} class="">User</a></li>
-                    <li><a href={{ url('/produk') }} class="">Produk</a></li>
-
-                    {{-- foreach perulangan --}}
-                    {{-- isi ($daftar) sesuai dengan variabel di listcontroller --}}
-                    {{-- sesudah as itu namanya bebas --}}
-                    @foreach ($daftar as $list)
-                        {{-- untuk php bisa pakai kurung kurawal dua {{ kode nya disini}} --}}
-                        <li>Nama : {{ $list->nama }}</li>
-                    @endforeach
-
-                    <li><a href={{ url('/pelanggan') }}>Pelanggan</a></li>
-                    <li><a href={{ url('/penjualan') }}>Penjualan</a></li>
-                </ul>
-            </li>
-
-            <li>
-                <h5 class="submenu-title">Transaksi</h5>
-                <ul class="submenu">
-                    <li><a href={{ url('/transaksi') }}>Penjualan</a></li>
-                </ul>
-            </li>
-        </ul>
-    </div>
-
-    {{-- @yield untuk memanggil kontennya untuk dipanggil di sini
-      isi kurung di @yield harus sesuai dengan nama section di @section  --}}
-    <div class="content">
-        @yield('template')
-    </div>
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
-    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous">
+    </nav>
+    @yield('template')
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            let nav = document.querySelector('.navbar');
+            nav.classList.add('navbar-expand-lg');
+        });
     </script>
 </body>
 
