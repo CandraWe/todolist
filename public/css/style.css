@@ -5,7 +5,7 @@
 }
 
 body {
-    background: linear-gradient(135deg, #052659, #C1E8FF);
+    background: linear-gradient(135deg, #021024, #184589, #C1E8FF);
 }
 
 ::-webkit-scrollbar {
@@ -33,54 +33,49 @@ body {
 /* Ini style css Welcome.blade.php */
 .welcome {
     height: 100vh;
-    /* agar layar tidak terpotong tetapi full screen */
     display: flex;
     justify-content: center;
-    /* agar objek berada di tengah kalau ada margin, ini kiri kanan tengah */
     align-items: center;
-    /* agar objek berada di tengah kalau ada margin, ini atas bawah tengah*/
     text-align: center;
-    /* agar teks berada di tengah */
     color: white;
-    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+    background-size: cover;
 }
 
 .welcome-container {
     padding: 40px;
-    /* untuk jarak dengan pinggir pembungkus */
-    border-radius: 25% 5%;
-    /* untuk membuat pinggir pembungkus menjadi tumpul / bulat */
-    box-shadow: 0 8px 16px #021024
-        /* 0 itu x, 8 itu y, 16 itu tingkat blur */
+    border-radius: 20px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.7);
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+}
+
+.logo-brand {
+    width: 150px;
 }
 
 .welcome-title {
-    font-weight: bold;
     font-size: 36px;
-    margin-bottom: 20px;
+    font-weight: bold;
 }
 
 .welcome-description {
-    font-size: 15px;
+    font-size: 16px;
 }
 
 .btn-option {
     margin: 10px;
     padding: 12px 30px;
-    font-size: 15px;
+    font-size: 16px;
+    border-radius: 30px;
+    background: linear-gradient(45deg, #7DA0CA, #4980c3);
+    color: white;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    transition: transform 0.3s ease, background 0.3s ease;
 }
 
-.btn-login, .btn-register {
-    background-color: #7DA0CA;
-    color: white;
-    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
-}
-
-.btn-login:hover, .btn-register:hover {
-    color: white;
-    font-weight: bold;
-    background-color: #4980c3;
-    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+.btn-option:hover {
+    transform: scale(1.05);
+    background: linear-gradient(45deg, #5b82b0, #2c5f96);
 }
 
 /* Ini style css Login dan daftar */
@@ -325,7 +320,7 @@ body {
     text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
 }
 
-.taskform{
+.taskform {
     display: flex;
 }
 
