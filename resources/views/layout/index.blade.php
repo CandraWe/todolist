@@ -25,8 +25,9 @@
                 <span class="navbar-toggler-icon"></span>
             </button>
 
-
             <a id="navbarContent" class="collapse navbar-collapse navbar-brand" href="/dashboard">Home</a>
+
+            <a id="navbarContent" class="collapse navbar-collapse navbar-brand" href="/list">Kegiatan</a>
 
             <div class="collapse navbar-collapse" id="navbarContent">
                 <ul class="navbar-nav ms-auto">
