@@ -18,12 +18,13 @@
 
     <nav class="navbar navbar-expand-lg">
         <div class="container-fluid">
+            <a href="/dashboard">
+                <img class="brandlogo" src="{{ asset('img/LogoTodolist.png') }}" alt="CanDream Logo">
+            </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
                 <span class="navbar-toggler-icon"></span>
             </button>
-            <a class="collapse navbar-collapse" id="navbarContent" href="/dashboard">
-                <img class="brandlogo" src="{{ asset('img/LogoTodolist.png') }}" alt="CanDream Logo">
-            </a>
+
 
             <a id="navbarContent" class="collapse navbar-collapse navbar-brand" href="/dashboard">Home</a>
 
