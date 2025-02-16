@@ -30,6 +30,13 @@ body {
     /* Warna ketika hover */
 }
 
+.alert {
+    background: linear-gradient(135deg, #ebd8d8, #bd1414);
+    border: solid 1px #bd1414;
+    color: #710505;
+    font-weight: bold;
+}
+
 /* Ini style css Welcome.blade.php */
 .welcome {
     height: 100vh;
@@ -104,13 +111,6 @@ body {
     margin-bottom: 20px;
     text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.7);
     font-size: 32px;
-}
-
-.alert {
-    background: linear-gradient(135deg, #ebd8d8, #bd1414);
-    border: solid 1px #bd1414;
-    color: #710505;
-    font-weight: bold;
 }
 
 .form-login, .form-daftar {
