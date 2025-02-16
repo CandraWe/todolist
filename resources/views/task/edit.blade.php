@@ -15,7 +15,6 @@
             </div>
         @endif
 
-
         <form action={{ url("/task/$task->id") }} method="post">
             @method('PUT')
             @csrf
@@ -25,14 +24,14 @@
                     {{-- Nama Tugas --}}
                     <div class="mb-3">
                         <label for="nama" class="form-label-edit">Nama Kegiatan</label>
-                        <input type="text" class="form-control" id="nama" name="nama" value="{{ $task->nama }}"
+                        <input type="text" class="form-control form-edit" id="nama" name="nama" value="{{ $task->nama }}"
                             autocomplete="off" maxlength="25" required>
                     </div>
 
                     {{-- Status Tugas --}}
                     <div class="mb-3">
                         <label for="status" class="form-label-edit">Status</label>
-                        <select name="status" class="form-select" id="status" required>
+                        <select name="status" class="form-select form-edit" id="status" required>
                             <option value="Belum dikerjakan"
                                 {{ $task->status_task == 'Belum dikerjakan' ? 'selected' : '' }}>
                                 Belum dikerjakan</option>
@@ -48,7 +47,7 @@
                     {{-- Prioritas Tugas --}}
                     <div class="mb-3">
                         <label for="prioritas" class="form-label-edit">Prioritas</label>
-                        <select name="prioritas" class="form-select" id="prioritas" required>
+                        <select name="prioritas" class="form-select form-edit" id="prioritas" required>
                             <option value="1" {{ $task->prioritas_task == 'Sangat Penting' ? 'selected' : '' }}>Sangat
                                 Penting
                             </option>
@@ -62,16 +61,16 @@
 
                     <div class="mb-3">
                         <label for="nama" class="form-label-edit">Tanggal</label>
-                        <input type="date" class="form-control" id="tanggal" name="tanggal"
+                        <input type="date" class="form-control form-edit" id="tanggal" name="tanggal"
                             value={{ $task->tanggal }}>
                     </div>
 
                 </div>
                 <div class="mb-3">
                     <label for="deskripsi" class="form-label-edit">Catatan</label>
-                    <textarea class="form-control" id="deskripsi" name="deskripsi" rows="3" maxlength="255" style="resize: none;">{{ $task->deskripsi }}</textarea>
+                    <textarea class="form-control form-edit" id="deskripsi" name="deskripsi" rows="3" maxlength="255" style="resize: none;">{{ $task->deskripsi }}</textarea>
                 </div>
-                <div class="modal-footer">
+                <div class="modal-footer tmbluptmbh">
                     <button type="submit" class="btn btn-primary">Update</button>
                 </div>
                 {{-- <div class="modal-footer">

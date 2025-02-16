@@ -23,14 +23,14 @@
         @endif
 
         <div class="listcont">
-            <h1 class="list">List Saya</h1>
+            <h1 class="list">Rencana Kegiatan Saya</h1>
 
             <div class="row listinput">
-                <h3>Tambah List Baru</h3>
+                <h3 class="listtitle">Tambah Rencana Kegiatan Baru</h3>
                 <form method="POST" action="{{ url('/tambahlist') }}">
                     @csrf
                     <input type="text" class="form-control form-list" id="nama-list" name="nama_list"
-                        placeholder="Masukkan Nama List" required>
+                        placeholder="Masukkan Nama List" autocomplete="off" required>
                     <div class=" modal-footer">
                         <button type="submit " class="btn btn-tambah">
                             Tambah
@@ -46,7 +46,7 @@
 
             <div class="row listdata">
                 <ul>
-                    <h4 class="pt-3 text-center"> Daftar List saya </h4>
+                    <h4 class="pt-3 text-center"> Daftar Rencana Kegiatan saya </h4>
                 </ul>
                 <ul class="list-group">
                     @foreach ($daftar as $list)

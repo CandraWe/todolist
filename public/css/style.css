@@ -37,13 +37,21 @@ body {
     font-weight: bold;
 }
 
+::placeholder {
+    color: #000000;
+}
+
 /* Ini style css Welcome.blade.php */
 .welcome {
     height: 100vh;
+    /* agar layar tidak terpotong tetapi full screen */
     display: flex;
     justify-content: center;
+    /* agar objek berada di tengah kalau ada margin, ini kiri kanan tengah */
     align-items: center;
+    /* agar objek berada di tengah kalau ada margin, ini atas bawah tengah*/
     text-align: center;
+    /* agar teks berada di tengah */
     color: white;
     text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
 }
@@ -173,8 +181,18 @@ body {
     /* Padding agar lebih proporsional */
 }
 
-.logo-brand {
-    width: 25%;
+.brandlogo {
+    width: 250px;
+}
+
+.navbar-brand {
+    font-weight: bold;
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+}
+
+.navbar-brand:hover {
+    color: #ffffff !important;
 }
 
 .navbar-toggler {
@@ -187,6 +205,7 @@ body {
 }
 
 .nav-profile {
+    margin: 0;
     display: flex;
     align-items: center;
     color: #ffffff;
@@ -284,7 +303,6 @@ body {
 
 /* Ini style css List */
 .listdash {
-    /* background: linear-gradient(135deg, #667eea, #764ba2); */
     display: flex;
     justify-content: center;
     color: #ffffff;
@@ -316,8 +334,7 @@ body {
     box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
 }
 
-.form-list{
-    border-radius: 15px;
+.form-list {
     padding: 12px;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
     background: linear-gradient(135deg, #7f95b5, #8ec1ff);
@@ -395,7 +412,7 @@ body {
 
 /* ini style css Tambah */
 .taskcont {
-    background: linear-gradient(135deg, #667eea, #764ba2);
+    background: linear-gradient(135deg, #1976d2, #97b3dc, #1976d2);
     text-align: center;
     color: #ffffff;
     padding: 30px;
@@ -419,6 +436,19 @@ body {
     text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
 }
 
+.form-task {
+    border-radius: 15px;
+    padding: 12px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    background: linear-gradient(135deg, #7f95b5, #8ec1ff);
+    transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.form-task:hover {
+    transform: scale(1.05);
+    background: linear-gradient(135deg, #5b82b0, #2c5f96);
+}
+
 .task-input {
     width: 100%;
     padding: 10px;
@@ -427,11 +457,34 @@ body {
     border-radius: 5px;
 }
 
+.task-input option:disabled {
+    color: #ffffff;
+    font-weight: bold;
+    background: #032c42;
+}
+
+.task-input option {
+    background: #5388a5;
+    padding: 10px;
+    margin: 5px;
+    border: 1px solid #ced4da;
+    border-radius: 5px;
+}
+
 .btn-tambah-task {
     margin-top: 5px;
+    border: solid 1px;
+    color: #1ae049;
     display: flex;
     align-items: center;
     text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+}
+
+.btn-tambah-task:hover {
+    background: #1ae049;
+    color: #ffffff;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+    transform: scale(1.05);
 }
 
 .btn-tambah-task svg {
@@ -446,17 +499,53 @@ body {
 }
 
 .card {
-    border: 1px solid;
+    background: none;
+    border-radius: 10px;
     box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    /* height: auto;
+    flex-direction: column; */
 }
 
 .card-body {
-    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    /* height: auto;
+    flex-direction: column; */
+    flex-grow: 1;
+    /* Mengisi ruang yang tersedia */
+    position: relative;
+    /* Agar elemen di dalamnya bisa diatur secara absolut */
 }
 
-.cardtitle {
+.card-title {
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+    text-decoration: underline;
+    color: #ffffff;
+}
+
+.card-body.sangatpenting {
+    border: 2px solid #0c1cfe;
+    background: linear-gradient(135deg, #0c1cfe, #e1d8bf);
+    /* Warna untuk sangat penting */
+}
+
+.card-body.penting {
+    border: 2px solid #4781ff;
+    background: linear-gradient(135deg, #4781ff, #e1d8bf);
+    /* Warna untuk penting */
+}
+
+.card-body.tidakpenting {
+    border: 2px solid #8dddff;
+    background: linear-gradient(135deg, #8dddff, #e1d8bf);
+    /* Warna untuk tidak penting */
+}
+
+.card-subtitle {
     font-weight: bold;
 }
+
+
 
 .aksi {
     display: flex;
@@ -464,7 +553,7 @@ body {
 }
 
 .edit {
-    color: #007bff;
+    color: #034284;
 }
 
 .delete {
@@ -476,6 +565,11 @@ body {
 }
 
 .deadline {
+    /* position: ; */
+    border-top: #000 solid 1px;
+    width: 100%;
+    bottom: 0;
+    margin-top: 10px;
     display: flex;
     justify-content: center;
 }
@@ -504,20 +598,57 @@ body {
     text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
 }
 
+.form-edit {
+    border-radius: 15px;
+    padding: 12px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    background: linear-gradient(135deg, #7f95b5, #8ec1ff);
+    transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.form-edit:hover {
+    transform: scale(1.05);
+    background: linear-gradient(135deg, #5b82b0, #2c5f96);
+}
+
 /* Responsive  */
 /* akan responsi jika layar kurang dari 576px */
 @media (max-width: 576px) {
+    /* tampilan akan responsive jika layar kurang dari 576px */
 
+    /* Ini style css responsive navbar */
+    .navbar-toggler {
+        margin-left: auto;
+    }
+
+    .container-fluid{
+        align-items: flex-start;
+    }
+
+    .nav-item .btn{
+        margin: 0;
+        padding: 0;
+    }
+
+    /* Ini style css responsive Welcome */
     .welcome {
         padding: 20px;
     }
 
     .welcome-container {
         padding: 20px;
-        border-radius: 5% 25%;
+        border-radius: 20px;
+        flex-direction: column;
+        /* Susun elemen secara vertikal */
+        align-items: center;
+        /* Pusatkan secara horizontal */
+        justify-content: center;
+        /* Pusatkan secara vertikal */
+        box-sizing: border-box;
+        /* Agar padding tidak mempengaruhi ukuran total */
     }
 
-    .welcome-title, .judul-login {
+    .welcome-title {
         font-size: 28px;
     }
 
@@ -530,17 +661,54 @@ body {
         padding: 10px 20px;
     }
 
+    /* Ini style css responsive Login dan daftar */
     .logcont, .dafcont {
         padding: 20px;
     }
 
+    /* Ini style css responsive Dashboard */
     .dashboard {
         padding: 20px;
     }
 
+    /* ini style css responsive list */
+    .listdash {
+        padding: 25px;
+        margin-top: 20px;
+        margin-bottom: 20px;
+    }
+
+    .list {
+        font-size: 24px;
+    }
+
+    .listtitle {
+        font-size: 20px;
+        text-align: center;
+    }
+
+    .listdata ul {
+        padding: 10px;
+    }
+
+    .form-task {
+        font-size: 12px;
+    }
+
+    .btn-tambah-task {
+        font-size: 12px;
+        padding: 8px 16px;
+    }
+
+    /* Ini style css responsive Task */
     .taskcont {
-        margin: 10px;
+        margin: 20px;
         padding: 20px;
+    }
+
+    .tasktitle {
+        font-size: 24px;
+        margin-bottom: 15px;
     }
 
     .-edit {
@@ -554,4 +722,15 @@ body {
     .taskform-edit {
         flex-direction: column;
     }
+
+    .taskform {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .deskripsi {
+        margin-top: 10px;
+    }
+
 }

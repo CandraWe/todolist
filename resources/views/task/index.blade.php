@@ -17,11 +17,11 @@
             @csrf
             <div class="taskform">
                 {{-- Input Nama Tugas --}}
-                <input type="text" name="nama_task" placeholder="Nama Kegiatan" class="task-input" autocomplete="off"
-                    maxlength="25" required>
+                <input type="text" name="nama_task" placeholder="Nama Kegiatan" class="form-task task-input"
+                    autocomplete="off" maxlength="25" required>
 
                 {{-- Dropdown Prioritas --}}
-                <select name="prioritas_task" class="task-input" id="prioritas" required>
+                <select name="prioritas_task" class="form-task task-input" id="prioritas" required>
                     <option value="" disabled selected>Pilih Prioritas</option>
                     <option value="Sangat Penting">Sangat Penting</option>
                     <option value="Penting">Penting</option>
@@ -29,7 +29,9 @@
                 </select>
 
                 {{-- Input Deadline --}}
-                <input type="date" name="deadline" class="task-input" autocomplete="off" required>
+                <span>
+                    <input type="date" name="deadline" class="form-task task-input" autocomplete="off" required>
+                </span>
 
                 {{-- Hidden ID List --}}
                 <input type="hidden" name="id_list" value="{{ $ambilid->id }}">
@@ -37,11 +39,11 @@
             </div>
             <div class="deskripsi">
                 {{-- Input Deskripsi --}}
-                <textarea name="deskripsi" class="task-input w-100" maxlength="255" style="resize: none;" placeholder="Catatan"
-                    required></textarea>
+                <textarea name="deskripsi" class="form-task task-input w-100" maxlength="255" style="resize: none;"
+                    placeholder="Catatan" required></textarea>
 
-                <div class="pt-3 modal-footer">
-                    <button type="submit " class="btn btn-success btn-tambah-task">
+                <div class="pt-3 modal-footer tmbluptmbh">
+                    <button type="submit " class="btn btn-tambah-task">
                         Tambah
                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
                             class="bi bi-plus-square-fill" viewBox="0 0 16 16">
@@ -62,9 +64,16 @@
 
             @foreach ($todo as $task)
                 <div class="card" style="width: 18rem;">
-                    <div class="card-body">
+
+                    {{-- Agar si card memiliki warna sesuai prioritas --}}
+                    <div
+                        class="card-body 
+    @if ($task->prioritas === 'Sangat Penting') sangatpenting 
+    @elseif($task->prioritas === 'Penting') penting 
+    @elseif($task->prioritas === 'Tidak Penting') tidakpenting @endif">
+
                         <div class="aksi">
-                            <h5 class="card-title"href="#">{{ $task->nama }}</h5>
+                            <h4 class="card-title" href="#">{{ $task->nama }}</h4>
                             <div class="modal-footer">
                                 <a href="{{ url("/task/$task->id/edit") }}" class="btn edit">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
@@ -99,19 +108,18 @@
                                 <span class="text-primary">{{ $task->status }}</span>
                             @endif
                         </h6>
-                        
+
                         <p class="card-subtitle mb-2 text-body-secondary">
                             @if ($task->prioritas === 'Sangat Penting')
-                                <span class="text-danger" style="font-weight: bold">{{ $task->prioritas }}</span>
+                                <span class="sangatpenting" style="font-weight: bold">{{ $task->prioritas }}</span>
                             @elseif ($task->prioritas === 'Penting')
-                                <span class="text-warning">{{ $task->prioritas }}</span>
+                                <span class="penting">{{ $task->prioritas }}</span>
                             @elseif ($task->prioritas === 'Tidak Penting')
-                                <span class="text-secondary">{{ $task->prioritas }}</span>
+                                <span class="tidakpenting">{{ $task->prioritas }}</span>
                             @endif
                         </p>
                         <hr>
                         <p class="card-text">{{ $task->deskripsi }}</p>
-                        <hr>
                         <div class="deadline">
                             <div class="modal-footer">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
@@ -130,8 +138,6 @@
                             @else
                                 <span class="deadline-upcoming">{{ $deadline->format('d F Y') }}</span>
                             @endif
-
-
                         </div>
                     </div>
                 </div>
