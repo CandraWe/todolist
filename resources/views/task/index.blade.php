@@ -29,7 +29,7 @@
                 </select>
 
                 {{-- Input Deadline --}}
-                <input type="datetime-local" name="deadline" class="task-input" autocomplete="off" required>
+                <input type="date" name="deadline" class="task-input" autocomplete="off" required>
 
                 {{-- Hidden ID List --}}
                 <input type="hidden" name="id_list" value="{{ $ambilid->id }}">
@@ -126,9 +126,9 @@
                                 $deadline = \Carbon\Carbon::parse($task->tanggal);
                             @endphp
                             @if ($deadline->isPast())
-                                <span class="deadline-past">{{ $deadline->format('d F Y h:i') }} (Waktu Habis)</span>
+                                <span class="deadline-past">{{ $deadline->format('d F Y') }} (Waktu Habis)</span>
                             @else
-                                <span class="deadline-upcoming">{{ $deadline->format('d F Y h:i') }}</span>
+                                <span class="deadline-upcoming">{{ $deadline->format('d F Y') }}</span>
                             @endif
 
 

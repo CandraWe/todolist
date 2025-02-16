@@ -62,7 +62,7 @@
 
                     <div class="mb-3">
                         <label for="nama" class="form-label-edit">Tanggal</label>
-                        <input type="datetime-local" class="form-control" id="tanggal" name="tanggal"
+                        <input type="date" class="form-control" id="tanggal" name="tanggal"
                             value={{ $task->tanggal }}>
                     </div>
 

@@ -8,5 +8,5 @@ use Illuminate\Database\Eloquent\Model;
 class Task extends Model
 {
     protected $table = 'tasks';
-    protected $fillable = ['nama', 'status', 'prioritas', 'tanggal', 'id_list'];
+    protected $fillable = ['nama', 'status', 'prioritas', 'tanggal', 'deskripsi', 'id_list'];
 }
