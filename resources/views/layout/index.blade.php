@@ -22,7 +22,8 @@
         <div class="container-fluid">
             <h1>
                 <a class="navbar-brand" href="/dashboard">
-                <img src="{{ asset('img/LogoTodolist.png') }}" alt="Logo" style="width: 25%;">
+                    CanDream
+                {{-- <img src="{{ asset('img/LogoTodolist.png') }}" alt="Logo" style="width: 25%;"> --}}
                 </a>
             </h1>
 
