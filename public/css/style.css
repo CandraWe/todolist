@@ -38,7 +38,7 @@ body {
     align-items: center;
     text-align: center;
     color: white;
-    background-size: cover;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
 }
 
 .welcome-container {
@@ -46,11 +46,10 @@ body {
     border-radius: 20px;
     box-shadow: 0 8px 16px rgba(0, 0, 0, 0.7);
     background: rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(10px);
 }
 
 .logo-brand {
-    width: 150px;
+    width: 250px;
 }
 
 .welcome-title {
@@ -74,6 +73,7 @@ body {
 }
 
 .btn-option:hover {
+    font-weight: bold;
     transform: scale(1.05);
     background: linear-gradient(45deg, #5b82b0, #2c5f96);
 }
@@ -85,15 +85,16 @@ body {
     justify-content: center;
     align-items: center;
     padding: 20px;
+    color: #ffffff;
 }
 
 .logcont, .dafcont {
     width: 600px;
     margin: auto;
-    background: linear-gradient(135deg, #C1E8FF, #052659);
+    background: linear-gradient(135deg, #052659, #7DA0CA);
     padding: 30px;
     border-radius: 20px;
-    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.5);
 }
 
 .judul-login, .judul-daftar {
@@ -101,19 +102,49 @@ body {
     color: #ffffff;
     font-weight: bold;
     margin-bottom: 20px;
-    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+    text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.7);
+    font-size: 32px;
 }
 
-.form-edit {
-    font-weight: bold;
-}
-
--label {
+.alert {
+    background: linear-gradient(135deg, #ebd8d8, #bd1414);
+    border: solid 1px #bd1414;
+    color: #710505;
     font-weight: bold;
 }
 
 .form-login, .form-daftar {
     border-radius: 15px;
+    padding: 12px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    background: linear-gradient(135deg, #7f95b5, #8ec1ff);
+    transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.form-login:hover, .form-daftar:hover {
+    transform: scale(1.05);
+    background: linear-gradient(135deg, #8ec1ff, #7f95b5);
+}
+
+.form-label {
+    font-weight: bold;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+}
+
+.btn-login, .btn-register {
+    background: linear-gradient(135deg, #052659, #00c8df);
+    color: #ffffff;
+    font-weight: bold;
+    padding: 12px;
+    border-radius: 20px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+    transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.btn-login:hover, .btn-register:hover {
+    transform: scale(1.05);
+    background: linear-gradient(135deg, #00c8df, #052659);
+    color: #ffffff;
 }
 
 .logindaftar {
@@ -134,6 +165,8 @@ body {
     text-decoration: underline;
 }
 
+
+/* Ini style css navbar */
 .navbar {
     background: linear-gradient(135deg, #1c60ff, #0d1eb8);
 }
