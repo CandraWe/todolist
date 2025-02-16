@@ -13,7 +13,7 @@
 
     <div class="listdash">
         @if ($errors->any())
-            <div class="alert alert-danger w-100">
+            <div class="alert w-100">
                 <ul>
                     @foreach ($errors->all() as $error)
                         <li>{{ $error }}</li>
@@ -29,10 +29,10 @@
                 <h3>Tambah List Baru</h3>
                 <form method="POST" action="{{ url('/tambahlist') }}">
                     @csrf
-                    <input type="text" class="form-control" id="nama-list" name="nama_list"
+                    <input type="text" class="form-control form-list" id="nama-list" name="nama_list"
                         placeholder="Masukkan Nama List" required>
                     <div class=" modal-footer">
-                        <button type="submit " class="btn btn-success btn-tambah">
+                        <button type="submit " class="btn btn-tambah">
                             Tambah
                             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
                                 class="bi bi-plus-square-fill" viewBox="0 0 16 16">
@@ -57,7 +57,7 @@
                             <form action={{ url("/hapuslist/$list->id") }} method="POST">
                                 @method('DELETE')
                                 @csrf
-                                <button class="btn btn-danger btn-hapus" onclick="return confirm('Anda yakin?')">
+                                <button class="btn btn-hapus" onclick="return confirm('Anda yakin?')">
                                     Hapus
                                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
                                         fill="currentColor" class="bi bi-trash3" viewBox="0 0 16 16">
