@@ -17,7 +17,8 @@
             @csrf
             <div class="taskform">
                 {{-- Input Nama Tugas --}}
-                <input type="text" name="nama_task" placeholder="Nama Tugas" class="task-input" autocomplete="off" required>
+                <input type="text" name="nama_task" placeholder="Nama Kegiatan" class="task-input" autocomplete="off"
+                    maxlength="25" required>
 
                 {{-- Dropdown Prioritas --}}
                 <select name="prioritas_task" class="task-input" id="prioritas" required>
@@ -36,7 +37,7 @@
             </div>
             <div class="deskripsi">
                 {{-- Input Deskripsi --}}
-                <textarea name="description" class="task-input w-100" maxlength="255" style="resize: none;" placeholder="Catatan"
+                <textarea name="deskripsi" class="task-input w-100" maxlength="255" style="resize: none;" placeholder="Catatan"
                     required></textarea>
 
                 <div class="pt-3 modal-footer">
@@ -89,8 +90,25 @@
                             </div>
                         </div>
 
-                        <h6 class="card-subtitle mb-2 text-body-secondary"> {{ $task->status }} </h6>
-                        <p class="card-subtitle mb-2 text-body-secondary"> {{ $task->prioritas }} </p>
+                        <h6 class="card-subtitle mb-2 text-body-secondary">
+                            @if ($task->status === 'Sudah dikerjakan')
+                                <span class="text-success">{{ $task->status }}</span>
+                            @elseif ($task->status === 'Belum dikerjakan')
+                                <span class="text-danger">{{ $task->status }}</span>
+                            @elseif ($task->status === 'Sedang dikerjakan')
+                                <span class="text-primary">{{ $task->status }}</span>
+                            @endif
+                        </h6>
+                        
+                        <p class="card-subtitle mb-2 text-body-secondary">
+                            @if ($task->prioritas === 'Sangat Penting')
+                                <span class="text-danger" style="font-weight: bold">{{ $task->prioritas }}</span>
+                            @elseif ($task->prioritas === 'Penting')
+                                <span class="text-warning">{{ $task->prioritas }}</span>
+                            @elseif ($task->prioritas === 'Tidak Penting')
+                                <span class="text-secondary">{{ $task->prioritas }}</span>
+                            @endif
+                        </p>
                         <hr>
                         <p class="card-text">{{ $task->deskripsi }}</p>
                         <hr>

@@ -18,14 +18,15 @@ class TaskController extends Controller
 
         // kita vaildate data dulu yang diinputnya agar tidak diisi kosong oleh user
         $request->validate([
-            'nama_task' => 'required|string|max:255',
+            'nama_task' => 'required|string|max:25',
+            'deskripsi' => 'required|string|max:255',
         ]);
 
         $tambah = new Task;
         $tambah->nama = $request->nama_task;
         $tambah->status = 'Belum dikerjakan';
         $tambah->prioritas = $request->prioritas_task;
-        $tambah->deskripsi = $request->description;
+        $tambah->deskripsi = $request->deskripsi;
         $tambah->tanggal = $request->deadline;
         $tambah->id_list = $request->id_list;
         $tambah->save();
@@ -44,7 +45,7 @@ class TaskController extends Controller
     public function update(Request $request, $id)
     {
         $request->validate([
-            'nama' => 'required|string|max:255',
+            'nama' => 'required|string|max:25',
             'status' => 'required',
             'prioritas' => 'required',
             'deskripsi' => 'required|string|max:255',

@@ -14,19 +14,26 @@ class LoginController extends Controller
     {
         return view('login.login');
     }
-    function login(Request $request)
+    public function login(Request $request)
     {
         $request->validate([
             'email' => 'required|email',
             'password' => 'required|string|min:8|max:20'
         ]);
 
-        $dataLogin = $request->only("email", "password"); // keys ini harus sama dengan di database dan nama yang diambil ambil name input
-        if (Auth::attempt($dataLogin)) { // proses login
-            return redirect("/dashboard");
-        } else {
-            return redirect("/login")->with("error", "email atau password salah");
+        // Cek apakah email ada di database
+        $user = User::where('email', $request->email)->first();
+
+        if (!$user) {
+            return back()->withErrors(['email' => 'Email tidak ditemukan.'])->withInput();
         }
+
+        // Jika email ditemukan, coba login
+        if (!Auth::attempt($request->only('email', 'password'))) {
+            return back()->withErrors(['password' => 'Password yang dimasukkan salah.'])->withInput();
+        }
+
+        return redirect()->intended('/dashboard');
     }
 
     function logout()

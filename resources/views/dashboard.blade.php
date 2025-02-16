@@ -26,7 +26,7 @@
             <h1> Selamat Datang, {{ Auth::user()->name }}!</h1>
             <p>Anda berhasil login</p>
             <p>Terima kasih karena sudah menggunakan platform CanDream</p>
-            <p> Nikmati fitur-fitur yang menarik dan mulailah memanajemen pekerjaan Anda
+            <p> Nikmati fitur-fitur yang menarik dan mulailah memanajemen rencana harian Anda
                 dengan mudah menggunakan fitur-fitur yang tersedia di CanDream.</p>
 
             <div class="modal-footer">

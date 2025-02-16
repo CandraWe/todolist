@@ -9,13 +9,12 @@
 
         @if ($errors->any())
             <div class="alert alert-danger">
-                <ul>
-                    @foreach ($errors->all() as $error)
-                        <li>{{ $error }}</li>
-                    @endforeach
-                </ul>
+                @foreach ($errors->all() as $error)
+                    <div>{{ $error }}</div>
+                @endforeach
             </div>
         @endif
+
 
         <form action={{ url("/task/$task->id") }} method="post">
             @method('PUT')
@@ -25,9 +24,9 @@
                 <div class="taskform-edit">
                     {{-- Nama Tugas --}}
                     <div class="mb-3">
-                        <label for="nama" class="form-label-edit">Nama Tugas</label>
+                        <label for="nama" class="form-label-edit">Nama Kegiatan</label>
                         <input type="text" class="form-control" id="nama" name="nama" value="{{ $task->nama }}"
-                            autocomplete="off" required>
+                            autocomplete="off" maxlength="25" required>
                     </div>
 
                     {{-- Status Tugas --}}
@@ -69,7 +68,7 @@
 
                 </div>
                 <div class="mb-3">
-                    <label for="deskripsi" class="form-label-edit">Deskripsi</label>
+                    <label for="deskripsi" class="form-label-edit">Catatan</label>
                     <textarea class="form-control" id="deskripsi" name="deskripsi" rows="3" maxlength="255" style="resize: none;">{{ $task->deskripsi }}</textarea>
                 </div>
                 <div class="modal-footer">

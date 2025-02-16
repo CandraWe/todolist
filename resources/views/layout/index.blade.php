@@ -21,7 +21,9 @@
     <nav class="navbar">
         <div class="container-fluid">
             <h1>
-                <a class="navbar-brand" href="/dashboard">CanDream</a>
+                <a class="navbar-brand" href="/dashboard">
+                <img src="{{ asset('img/LogoTodolist.png') }}" alt="Logo" style="width: 25%;">
+                </a>
             </h1>
 
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
