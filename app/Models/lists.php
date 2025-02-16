@@ -11,7 +11,13 @@ class Lists extends Model
     // = 'nama tabel'
     protected $table = 'lists';
 
+    // cara memasukkan relasi
+    public function lists()
+    {
+        return $this->hasMany(Lists::class, 'id_user');
+    }
+
     // cara memasukkan kolomnya
     // di array nya atau [] isi nama kolomnya
-    protected $fillable = ['nama'];
+    protected $fillable = ['id_user', 'nama'];
 }

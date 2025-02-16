@@ -6,6 +6,7 @@ namespace App\Http\Controllers;
 use App\Models\Lists;
 use App\Models\Task;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class ListController extends Controller
 {
@@ -41,13 +42,23 @@ class ListController extends Controller
         // return view("dashboard", ["daftar"=> $List, "data_judul" => $judul]);
 
         // kalau bukan di dashboard tidak usah di parsing atau di []
-        return view("list.index");
+        $lists = Lists::where('id_user', auth()->id())->get(); // Filter hanya milik user login
+        return view('list.index', compact('lists'));
     }
 
     // tambah List
     // ditampilkan di layout
     public function store(Request $request)
     {
+        $request->validate([
+            'nama_list' => 'required|string|max:25',
+        ]);
+
+        Lists::create([
+            'nama' => $request->nama_list,
+            'id_user' => Auth::id(), // Ambil langsung dari user yang login
+        ]);
+
         // echo "hallo tambah";
         // cara tambah List baru part1
         $tambah = new Lists;

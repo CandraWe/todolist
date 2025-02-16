@@ -7,7 +7,8 @@
 @section('template')
     @php
         use App\Models\Lists;
-        $daftar = Lists::all();
+
+        $daftar = Lists::where('id_user', Auth::user()->id)->get();
     @endphp
 
     <div class="listdash">
