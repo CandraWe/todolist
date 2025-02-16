@@ -14,7 +14,7 @@
 <body class="welcome">
     <div class="welcome-container">
         <h1 class="welcome-title">Selamat Datang di CanDream</h1>
-        <p class="welcome-description">Platform website untuk menyimpan dan mengelola catatan pribadi Anda.</p>
+        <p class="welcome-description">Platform website untuk menyimpan dan mengelola rencana harian Anda.</p>
         <p class="welcome-description">Pilih salah satu untuk melanjutkan:</p>
         <a href="{{ url('/login') }}" class="btn btn-option btn-login">Login</a>
         <a href="{{ url('/daftar') }}" class="btn btn-option btn-register">Daftar</a>

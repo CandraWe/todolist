@@ -26,14 +26,14 @@
                     {{-- Nama Tugas --}}
                     <div class="mb-3">
                         <label for="nama" class="form-label-edit">Nama Tugas</label>
-                        <input type="text" class="form-control" id="nama" name="edit_nama"
-                            value="{{ $task->nama }}" autocomplete="off" required>
+                        <input type="text" class="form-control" id="nama" name="nama" value="{{ $task->nama }}"
+                            autocomplete="off" required>
                     </div>
 
                     {{-- Status Tugas --}}
                     <div class="mb-3">
                         <label for="status" class="form-label-edit">Status</label>
-                        <select name="edit_status" class="form-select" id="status" required>
+                        <select name="status" class="form-select" id="status" required>
                             <option value="Belum dikerjakan"
                                 {{ $task->status_task == 'Belum dikerjakan' ? 'selected' : '' }}>
                                 Belum dikerjakan</option>
@@ -49,7 +49,7 @@
                     {{-- Prioritas Tugas --}}
                     <div class="mb-3">
                         <label for="prioritas" class="form-label-edit">Prioritas</label>
-                        <select name="edit_prioritas" class="form-select" id="prioritas" required>
+                        <select name="prioritas" class="form-select" id="prioritas" required>
                             <option value="1" {{ $task->prioritas_task == 'Sangat Penting' ? 'selected' : '' }}>Sangat
                                 Penting
                             </option>
@@ -63,21 +63,24 @@
 
                     <div class="mb-3">
                         <label for="nama" class="form-label-edit">Tanggal</label>
-                        <input type="date" class="form-control" id="tanggal" name="tanggal"
+                        <input type="datetime-local" class="form-control" id="tanggal" name="tanggal"
                             value={{ $task->tanggal }}>
                     </div>
-                    
+
                 </div>
                 <div class="mb-3">
                     <label for="deskripsi" class="form-label-edit">Deskripsi</label>
-                    <textarea class="form-control" id="deskripsi" name="edit_deskripsi" rows="3" maxlength="255"
-                        style="resize: none;">{{ $task->deskripsi }}</textarea>
+                    <textarea class="form-control" id="deskripsi" name="deskripsi" rows="3" maxlength="255" style="resize: none;">{{ $task->deskripsi }}</textarea>
                 </div>
                 <div class="modal-footer">
                     <button type="submit" class="btn btn-primary">Update</button>
                 </div>
+                {{-- <div class="modal-footer">
+                    <a href="{{ route("detail", $task->id)}}" class="btn btn-secondary">Batal</a>
+                </div> --}}
             </div>
         </form>
+
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"

@@ -44,20 +44,20 @@ class TaskController extends Controller
     public function update(Request $request, $id)
     {
         $request->validate([
-            'edit_nama' => 'required|string|max:255',
-            'edit_status' => 'required',
-            'edit_prioritas' => 'required',
-            'edit_deskripsi' => 'required|string|max:255',
+            'nama' => 'required|string|max:255',
+            'status' => 'required',
+            'prioritas' => 'required',
+            'deskripsi' => 'required|string|max:255',
             'tanggal' => 'required|date'
         ]);
 
         $todo = Task::findOrFail($id);
         $todo->update([
-            'nama' => $request->edit_nama,
-            'status' => $request->edit_status,
-            'prioritas' => $request->edit_prioritas,
-            'deskripsi' => $request->edit_deskripsi,
-            'tanggal' => $request->deadline
+            'nama' => $request->nama,
+            'status' => $request->status,
+            'prioritas' => $request->prioritas,
+            'deskripsi' => $request->deskripsi,
+            'tanggal' => $request->tanggal
         ]);
         $todo->save();
 
