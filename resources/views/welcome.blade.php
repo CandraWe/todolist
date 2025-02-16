@@ -13,6 +13,7 @@
 
 <body class="welcome">
     <div class="welcome-container">
+        <img src="{{ asset('img/LogoTodolist.png') }}" alt="CanDream Logo" class="logo-brand mb-4">
         <h1 class="welcome-title">Selamat Datang di CanDream</h1>
         <p class="welcome-description">Platform website untuk menyimpan dan mengelola rencana harian Anda.</p>
         <p class="welcome-description">Pilih salah satu untuk melanjutkan:</p>
