@@ -18,7 +18,7 @@ class LoginController extends Controller
     {
         $request->validate([
             'email' => 'required|email',
-            'password' => 'required|string|min:8|max:20'
+            'password' => 'required|string'
         ]);
 
         // Cek apakah email ada di database
@@ -33,13 +33,13 @@ class LoginController extends Controller
             return back()->withErrors(['password' => 'Password yang dimasukkan salah.'])->withInput();
         }
 
-        return redirect()->intended('/dashboard');
+        return redirect()->intended('/dashboard')->with('success', 'Login berhasil!');
     }
 
     function logout()
     {
         // Session::flush();
         Auth::logout();
-        return redirect('/login');
+        return redirect('/login')->with('success', 'Anda berhasil LogOut!');
     }
 }

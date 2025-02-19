@@ -18,15 +18,6 @@
         <div class="row">
             <div class="col">
                 <div class="card-body">
-                    @if ($errors->any())
-                        <div class="alert alert-danger">
-                            <ul>
-                                @foreach ($errors->all() as $eror)
-                                    <li>{{ $eror }}</li>
-                                @endforeach
-                            </ul>
-                        </div>
-                    @endif
 
                     <form action="{{ url('/daftar/submit') }}" method="post">
                         @csrf
@@ -58,5 +49,16 @@
     </div>
 
 </body>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+@if ($errors->has('email_user'))
+    <script>
+        Swal.fire({
+            icon: 'error',
+            title: 'Oops...',
+            text: 'Email sudah terdaftar',
+        });
+    </script>
+@endif
 
 </html>

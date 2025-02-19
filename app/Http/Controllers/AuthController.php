@@ -17,9 +17,9 @@ class AuthController extends Controller
         $request->validate(
             [
                 'nama_user' => 'required',
-                'email_user' => 'required|email',
+                'email_user' => 'required|email|unique:users,email',
                 'password_user' => 'required|string|min:8|max:20'
-            ],
+            ]);
             // mengkustomisasi pesan error required
             // [
             //     'nama_user.required' => 'Nama tidak boleh kosong, silakan isi terlebih dahulu.',
@@ -27,7 +27,7 @@ class AuthController extends Controller
             //     'email_user.email' => 'Format email tidak valid, contoh: user@example.com.',
             //     'password_user.required' => 'Password tidak boleh kosong. Minimal 8 karakter dan maksimal 20 karakter.'
             // ]
-        );
+        // );
 
         // Masukkan data ke database
         $user = new User();
@@ -37,6 +37,5 @@ class AuthController extends Controller
         $user->save();
         return redirect('/login')->with('success', 'Pendaftaran berhasil, silakan login.');
     }
-
 
 }

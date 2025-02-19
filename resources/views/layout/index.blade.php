@@ -43,7 +43,7 @@
                     <li class="nav-item">
                         <form action={{ url('/logout') }} method="POST">
                             @csrf
-                            <button type="submit" class="btn">
+                            <button type="submit" class="btn" onclick="return confirm('Anda yakin?')">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
                                     fill="currentColor" class="bi bi-escape">
                                     <path

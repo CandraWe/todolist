@@ -46,11 +46,8 @@ Route::post('/tambahlist', [ListController::class, 'store'])->name('tambahlist')
 
 Route::get('/detail/{id}', [ListController::class, 'show'])->name('detail')->middleware('auth');
 
-// cara manggil perintah hapus part 1 ditambahkan kurung kurawal yang berisi{$id} 
 Route::delete('/hapuslist/{id}', [ListController::class, 'hapus'])->name('hapuslist')->middleware('auth');
 
-// perintah untuk memfilter
-Route::get('/tasks/filter', [ListController::class, 'filtertask'])->name('tasks.filter');
 // ('/hapus/{id}', [ListController::class, 'destroy']);
 // cara manggil perintah hapus part 2
 // Route::get('/hapus', [ListController::class, "hapus"]);

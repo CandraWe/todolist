@@ -62,8 +62,7 @@ class TaskController extends Controller
         ]);
         $todo->save();
 
-        return redirect("detail/$todo->id_list");
-        // return redirect('/task')->with('success', 'Tugas berhasil diperbarui!');
+        return redirect("detail/$todo->id_list")->with('success', 'Tugas berhasil diperbarui!');
     }
 
     public function destroy($id)
@@ -71,8 +70,7 @@ class TaskController extends Controller
         $task = Task::findOrFail($id);
         $task->delete();
 
-        return redirect()->back();
-        // return redirect('/task')->with('success', 'Tugas berhasil dihapus!');
+        return redirect()->back()->with('success', 'Tugas berhasil dihapus!');
     }
 
 }

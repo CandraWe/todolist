@@ -65,7 +65,7 @@ class ListController extends Controller
         // -> (isinya sesuai dengan nama kolom di database) => "isi nya apa"
         $tambah->nama = $request->nama_list;
         $tambah->save();
-        return redirect()->back(); // agar mengembalikan ke halaman sebelumnya
+        return redirect()->back()->with('success', 'Rencana Kegiatan berhasil ditambahkan!'); // agar mengembalikan ke halaman sebelumnya
 
         // cara tambah List baru part2
         // Lists::create([
@@ -91,31 +91,10 @@ class ListController extends Controller
     {
         $hapus = Lists::find($id);
         $hapus->delete();
-        return redirect()->back();
+        return redirect()->back()->with('success', 'Rencana Kegiatan berhasil dihapus!');
 
     }
     // part 2
     // public function hapus(){
     //     $hapus = Lists::find(5);
-
-
-    // logika filter
-    public function filtertask(Request $request)
-    {
-        $filter = $request->input('filter');
-
-        $query = Task::query();
-
-        if ($filter) {
-            if (in_array($filter, ['Sangat Penting', 'Penting', 'Tidak Penting'])) {
-                $query->where('prioritas', $filter);
-            } elseif (in_array($filter, ['Belum dikerjakan', 'Sedang Dikerjakan', 'Sudah Dikerjakan'])) {
-                $query->where('status', $filter);
-            }
-        }
-
-        $todo = $query->get();
-
-        return view('task.index', compact('todo'));
-    }
 }

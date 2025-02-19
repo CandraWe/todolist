@@ -71,7 +71,7 @@
                     <textarea class="form-control form-edit" id="deskripsi" name="deskripsi" rows="3" maxlength="255" style="resize: none;">{{ $task->deskripsi }}</textarea>
                 </div>
                 <div class="modal-footer tmbluptmbh">
-                    <button type="submit" class="btn btn-primary">Update</button>
+                    <button type="submit" class="btn btn-primary" onclick="return confirm('Simpan Perubahan?')">Update</button>
                 </div>
                 {{-- <div class="modal-footer">
                     <a href="{{ route("detail", $task->id)}}" class="btn btn-secondary">Batal</a>
